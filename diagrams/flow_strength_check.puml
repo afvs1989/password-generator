@@ -1,0 +1,20 @@
+@startuml
+title Flujo - Evaluación de fortaleza
+start
+:Recibir contraseña a evaluar;
+:Detectar clases presentes;
+:Estimar tamaño de charset;
+:bits = len(pw) * log2(|S|);
+:Asignar etiqueta (Muy débil..Muy fuerte);
+if (¿En lista común?) then (sí)
+  :Advertencia: contraseña común;
+endif
+if (len < 8) then (sí)
+  :Advertencia: longitud corta;
+endif
+if (solo letras o solo dígitos?) then (sí)
+  :Advertencia: poca diversidad;
+endif
+:Mostrar bits, etiqueta y advertencias;
+stop
+@enduml

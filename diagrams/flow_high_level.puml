@@ -1,0 +1,38 @@
+@startuml
+title Flujo general - Generador de contraseñas (CLI)
+start
+:Iniciar aplicación;
+if (¿banderas CLI?) then (sí)
+  if (¿--assess?) then (sí)
+    :Evaluar contraseña y mostrar\nentropía + advertencias;
+    stop
+  else (no)
+    :Generar N contraseñas con opciones;
+    if (¿-o archivo?) then (sí)
+      :Guardar resultados en archivo;
+    endif
+    stop
+  endif
+else (no)
+  :Mostrar menú interactivo;
+  while (Elegir opción) is (1/2/3)
+    if (1 Generar) then (sí)
+      :Pedir parámetros\nlongitud & clases;
+      :Generar y mostrar\nentropía;
+    elseif (2 Evaluar) then (sí)
+      :Pedir contraseña;
+      :Calcular entropía y advertencias;
+    else (3 Lote)
+      :Pedir cantidad y opciones;
+      :Generar lista; 
+      if (¿Guardar?) then (sí)
+        :Escribir archivo;
+      else (no)
+        :Imprimir lista;
+      endif
+    endif
+  endwhile (4 Salir)
+  :Fin;
+  stop
+endif
+@enduml

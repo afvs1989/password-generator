@@ -1,0 +1,23 @@
+@startuml
+title Flujo - Algoritmo de generación
+start
+:Recibir longitud y banderas;
+if (¿Se eligió alguna clase?) then (sí)
+  :Construir charset\n(minúsculas/mayúsculas/dígitos/símbolos);
+  if (¿Excluir ambiguos?) then (sí)
+    :Filtrar caracteres ambiguos;
+  endif
+  :Asegurar al menos 1 de cada clase seleccionada;
+  if (¿longitud < #clases?) then (sí)
+    :Error -> pedir mayor longitud;
+    stop
+  endif
+  :Completar con 'secrets.choice'\nhasta longitud;
+  :Barajar con SystemRandom;
+  :Unir y devolver contraseña;
+  stop
+else (no)
+  :Error -> seleccionar al menos una clase;
+  stop
+endif
+@enduml

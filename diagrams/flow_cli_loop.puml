@@ -1,0 +1,19 @@
+@startuml
+title Flujo - Bucle de menú interactivo
+start
+repeat
+  :Mostrar opciones 1-4;
+  :Leer entrada;
+  if (1) then (sí)
+    :Pedir opciones y generar;
+  elseif (2) then (sí)
+    :Pedir contraseña y evaluar;
+  elseif (3) then (sí)
+    :Pedir cantidad, generar lote,\ny opcionalmente guardar;
+  else (4)
+    break
+  endif
+repeat while (opción != 4) is (sí)
+:Salir;
+stop
+@enduml
